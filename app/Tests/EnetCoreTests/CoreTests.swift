@@ -268,6 +268,16 @@ final class HardeningTests: XCTestCase {
         XCTAssertFalse(TcpTransport.isLocal(0x08080808))
     }
 
+    /// A connection pinned to an interface still reaches the gateway there; loopback is never taken for an ENET adapter.
+    func testPinnedConnection() throws {
+        let gw = FakeGateway(replies: [])
+        let lo = if_nametoindex("lo0")
+        XCTAssertNotEqual(lo, 0)
+        let t = try TcpTransport(host: "127.0.0.1", port: gw.port, timeout: 1, interface: lo)
+        t.close()
+        XCTAssertFalse(linkLocalInterfaces().contains(lo))
+    }
+
     func testCapturesConfinedAndFinite() throws {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

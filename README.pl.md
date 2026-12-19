@@ -59,7 +59,7 @@ Szczegóły techniczne (lista dozwolonych zapytań, MCP, wkład): [README po ang
 
 ## Stan
 
-Sprawdzona na jednym aucie (F40, B38 1.5, 2022). Inne F/G powinny działać, bo wszystko opiera się na
+Sprawdzona na dwóch autach: F40 (B38 1.5, 2022) i F48 X1 (B47 2.0d). Inne F/G powinny działać, bo wszystko opiera się na
 publicznych standardach (UDS, SAE J1979); zgłoszenia mile widziane.
 
 ## Licencja

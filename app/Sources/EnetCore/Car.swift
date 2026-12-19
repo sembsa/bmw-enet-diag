@@ -54,14 +54,18 @@ public actor Car {
             DispatchQueue.global().async {
                 do {
                     var h = host?.trimmingCharacters(in: .whitespaces) ?? ""
-                    var ident = ""
+                    var ident = "", iface: UInt32?
                     if h.isEmpty {
                         guard let g = discoverGateway() else {
-                            throw LinkError(description: "Nie znaleziono bramki ENET: kabel, zapłon? Albo wpisz IP. macOS: zezwól na „Sieć lokalna”.")
+                            throw LinkError(description: (linkLocalInterfaces().isEmpty
+                                ? L("Adapter ENET nie ma adresu 169.254: kabel w OBD i w Macu, zapłon? Albo wpisz IP.",
+                                    "The ENET adapter has no 169.254 address: cable in the OBD port and the Mac, ignition on? Or enter the IP.")
+                                : L("Bramka ENET nie odpowiada: zapłon? Poczekaj chwilę i spróbuj znowu. macOS: zezwól na „Sieć lokalna”.",
+                                    "The ENET gateway does not answer: ignition on? Wait a moment and retry. macOS: allow Local Network.")).text)
                         }
-                        (h, ident) = g
+                        (h, ident, iface) = g
                     }
-                    let t = try TcpTransport(host: h)
+                    let t = try connectGateway(host: h, interface: iface)
                     _ = ident                               // the ident text carries the VIN: not shown
                     c.resume(returning: Car(transport: t, connection: h))
                 } catch { c.resume(throwing: error) }

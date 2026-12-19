@@ -80,8 +80,8 @@ Stdio only, no network listener.
 
 ## Status
 
-Tested on one car (F40, B38 1.5, 2022). Other F/G cars should work, since everything used is a public
-standard (UDS, SAE J1979), but reports are welcome. The engine-specific ranges in
+Tested on two cars: F40 (B38 1.5, 2022) and F48 X1 (B47 2.0d). Other F/G cars should
+work, since everything used is a public standard (UDS, SAE J1979), but reports are welcome. The engine-specific ranges in
 `research/engine_norms.json` are from public sources and marked by confidence; "roughly" values are
 shown without a ✓.
 
